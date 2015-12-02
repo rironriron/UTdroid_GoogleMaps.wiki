@@ -14,9 +14,40 @@
 
 
 ## Google Maps API
-#### 事前準備
+#### 事前準備（API Keyの取得）
 
-#### 実装
+#### 実装（レイアウト）
+* 配置に特段の制約はないが、ScrollViewに入れるとスワイプ操作が干渉するので注意。
+```
+    <!-- GoogleMapsが表示されるView -->
+    <fragment
+        android:id="@+id/map"
+        android:name="com.google.android.gms.maps.SupportMapFragment"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+```
+#### 実装（ロジック）
+```
+    /* Google Mapsの初期化 */
+    GoogleMap mapView = ((SupportMapFragment) getSupportFragmentManager().findFragmentById(R.id.map)).getMap();
+
+    /* 各種UIの設定（全てを指定する必要はない）
+    MapsInitializer.initialize(this);
+    mapView.setMyLocationEnabled(true);
+    mapView.getUiSettings().setCompassEnabled(true);
+    mapView.getUiSettings().setIndoorLevelPickerEnabled(false);
+    mapView.getUiSettings().setMapToolbarEnabled(false);
+    mapView.getUiSettings().setMyLocationButtonEnabled(false);
+    mapView.getUiSettings().setRotateGesturesEnabled(true);
+    mapView.getUiSettings().setScrollGesturesEnabled(true);
+    mapView.getUiSettings().setTiltGesturesEnabled(false);
+    mapView.getUiSettings().setZoomGesturesEnabled(true);
+    mapView.getUiSettings().setZoomControlsEnabled(false);
+
+    /* デフォルトの位置を東京駅に設定 */
+    CameraUpdate cameraUpdate = CameraUpdateFactory.newLatLngZoom(new LatLng(35.681382, 139.766084), 14);
+    mapView.moveCamera(cameraUpdate);
+```
 
 
 ## 位置情報の取得
