@@ -13,4 +13,16 @@
  * Google Maps APIの属性情報
 
 
-## hoge
+## Google Maps API
+#### 事前準備
+
+#### 実装
+
+
+## 位置情報の取得（Google Play開発者サービス）
+
+
+## 位置情報の取得（Legacy）
+
+
+## Geocoder API
