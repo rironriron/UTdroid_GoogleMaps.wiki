@@ -123,6 +123,43 @@
 * FusedLocationProvider APIを使うと、GPSとネットワーク情報を適切に組み合わせて位置測位をしてくれる
 * 位置情報のキャッシュ機能があるため、大まかな現在地を瞬時に取得できる
 * ただし「Google Play開発者サービス」が必要なので、インストールされていない場合はGoogle PLAYに誘導する
+* Android 6.0以降では、Dangerous Permissionsに指定されているため、アプリ実行時にユーザに許可を取る必要がある
+```
+    /* Android 6.0以上かどうかで条件分岐 */
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+        /* Permissionを取得済みかどうか確認 */
+        String[] dangerousPermissions = new String[]{Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION};
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED
+                || ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+            /* 未取得ならPermissionを要求 */
+            requestPermissions(dangerousPermissions, LOCATION_REQUEST_CODE);
+        }else{
+            /* 取得済みなら位置情報の取得を開始 */
+            connectGoogleApiClient();
+        }
+    }else{
+        /* Android 6.0未満なら位置情報の取得を開始 */
+        connectGoogleApiClient();
+    }
+```
+```
+    /*
+     * Android 6.0以上のDANGEROUS_PERMISSION対策
+     */
+    @Override
+    public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
+        if (requestCode == LOCATION_REQUEST_CODE) {
+            // Permissionが許可された
+            if (grantResults.length == 0) {
+                return;
+            }else if (grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                connectGoogleApiClient();
+            } else {
+                Toast.makeText(this, "現在地の取得を許可して下さい。", Toast.LENGTH_SHORT).show();
+            }
+        }
+    }
+```
 
 
 ## Geocoder API
