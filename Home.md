@@ -4,13 +4,13 @@
 
 #### 確認すべきファイル
 * manifests/AndroidManifest.xml
- * アプリの属性情報
+    * アプリの属性情報
 * java/jp.ac.u_tokyo.t.utdroid_googlemaps/MainActivity.java
- * ロジック
+    * ロジック
 * res/layout/activity_main.xml
- * 画面レイアウト
+    * 画面レイアウト
 * res/values/google_maps_api.xml
- * Google Maps APIの属性情報
+    * Google Maps APIの属性情報
 
 
 ## Google Maps API
@@ -18,9 +18,9 @@
 詳細は[Google Developers](https://developers.google.com/maps/documentation/android-api/start#the_google_maps_api_key)を参照のこと
 ###### Google Play servicesのインストール
 * Android SDK Managerを開く
- * 上部メニュー →「Tools」→「Android」→「SDK Manager」
+    * 上部メニュー →「Tools」→「Android」→「SDK Manager」
 * Google Play servicesをインストール
- * SDK Toolsタブの中から「Google Play services」にチェックを入れて「Apply」
+    * SDK Toolsタブの中から「Google Play services」にチェックを入れて「Apply」
 
 ###### API Keyの取得
 * API Keyはコンパイル時の署名キーに依存するため、デバッグ用と本番用で差し替えが必要であることに注意
