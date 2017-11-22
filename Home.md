@@ -22,46 +22,67 @@
 * Google Play servicesをインストール
     * SDK Toolsタブの中から「Google Play services」にチェックを入れて「Apply」
 
-###### API Keyの取得
-* API Keyはコンパイル時の署名キーに依存するため、デバッグ用と本番用で差し替えが必要であることに注意
+###### APIキーの取得
+* APIキーはコンパイル時の署名キーに依存するため、デバッグ用と本番用で差し替えが必要であることに注意
 * [Google Developers Console](https://console.developers.google.com/)を開く
 
 <img src="https://raw.github.com/wiki/rironriron/UTdroid_GoogleMaps/DevelopersConsole1.png" width="588px">
 
-* 左上のメニューを開く
+* プロジェクトを新規作成する
+    * 各Google API用のKeyはプロジェクトに紐付ける形で登録する
 
 <img src="https://raw.github.com/wiki/rironriron/UTdroid_GoogleMaps/DevelopersConsole2.png" width="588px">
 
-* 「API Manager」を開く
+* 適当なプロジェクト名を入力する
 
 <img src="https://raw.github.com/wiki/rironriron/UTdroid_GoogleMaps/DevelopersConsole3.png" width="588px">
 
-* プロジェクト名を入力し、利用規約に同意してから、「作成」をクリック
-
-<img src="https://raw.github.com/wiki/rironriron/UTdroid_GoogleMaps/DevelopersConsole4.png" width="588px">
-
-* 「Google Maps Android API」をクリック
+* プロジェクトの一覧から、先ほど作成したプロジェクトを選択して開く
 
 <img src="https://raw.github.com/wiki/rironriron/UTdroid_GoogleMaps/DevelopersConsole5.png" width="588px">
 
-* 「APIを有効にする」をクリック
+* 左上のメニューを開き、「APIとサービス」→「ライブラリ」を選択
 
 <img src="https://raw.github.com/wiki/rironriron/UTdroid_GoogleMaps/DevelopersConsole6.png" width="588px">
 
-* 「認証情報に進む」をクリック
+* 利用したいAPIを選ぶ
+    * ここでは「Google Maps Android API」をクリック
 
 <img src="https://raw.github.com/wiki/rironriron/UTdroid_GoogleMaps/DevelopersConsole7.png" width="588px">
 
-* 「認証情報を追加」→「APIキー」をクリック
+* 「有効にする」をクリック
 
 <img src="https://raw.github.com/wiki/rironriron/UTdroid_GoogleMaps/DevelopersConsole8.png" width="588px">
 
-* 「Androidキー」をクリック
+* 左のメニューから「認証情報」をクリック
 
 <img src="https://raw.github.com/wiki/rironriron/UTdroid_GoogleMaps/DevelopersConsole9.png" width="588px">
 
-* 名前欄にアプリ名を入力する
-* アプリのパッケージ名と署名キーのフィンガープリントを入力して「作成」をクリック
+* 「認証情報を作成」をクリック
+
+<img src="https://raw.github.com/wiki/rironriron/UTdroid_GoogleMaps/DevelopersConsole10.png" width="588px">
+
+* 「APIキー」をクリック
+
+<img src="https://raw.github.com/wiki/rironriron/UTdroid_GoogleMaps/DevelopersConsole11.png" width="588px">
+
+* 表示されたAPIキーを res/values/google_maps_api.xml の所定の位置に（YOUR_KEY_HEREを置き換える形で）書き込む
+
+```
+<resources>
+    <!-- Google Developers Consoleで取得したAPI Keyを記入する。そのまま使わないこと！ -->
+    <string name="google_maps_key" templateMergeStrategy="preserve" translatable="false">
+        AIzaSyAwQal4jK6TqIEkDAnrF3gznniEkW8Bln0
+    </string>
+</resources>
+```
+
+<img src="https://raw.github.com/wiki/rironriron/UTdroid_GoogleMaps/DevelopersConsole12.png" width="588px">
+
+* APIキーの不正利用を防止するため、アプリのパッケージ名と署名キーを登録することも可能
+    * 名前欄にアプリ名を入力する
+    * アプリのパッケージ名と署名キーのフィンガープリントを入力
+
 ```
   フィンガープリントの調べ方
     【Windows/Mac/Linux】
@@ -74,17 +95,6 @@
     $ keytool -v -list -keystore ~/.android/debug.keystore
 ```
 
-<img src="https://raw.github.com/wiki/rironriron/UTdroid_GoogleMaps/DevelopersConsole10.png" width="588px">
-
-* 表示されたキーを res/values/google_maps_api.xml の所定の位置に（YOUR_KEY_HEREを置き換える形で）書き込む
-```
-<resources>
-    <!-- Google Developers Consoleで取得したAPI Keyを記入する。そのまま使わないこと！ -->
-    <string name="google_maps_key" templateMergeStrategy="preserve" translatable="false">
-        AIzaSyAADBwdAlwZhen2f41NA8QthPPK1ZPXSfA
-    </string>
-</resources>
-```
 #### 実装（レイアウト）
 * 配置に特段の制約はないが、ScrollViewに入れるとスワイプ操作が干渉するので注意。
 ```
